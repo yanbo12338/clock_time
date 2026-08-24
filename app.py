@@ -1,4 +1,5 @@
 import datetime
+import platform
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 class TimeHandler(BaseHTTPRequestHandler):
@@ -6,40 +7,22 @@ class TimeHandler(BaseHTTPRequestHandler):
         # Get current time
         now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         # Simple HTML page
+        os_info = platform.platform()
         html = f"""
         <!DOCTYPE html>
-        <html lang=\"en\">
+        <html lang="en">
         <head>
-            <meta charset=\"UTF-8\" />
-            <title>Current Time</title>
-            <style>
-                body {{
-                    display: flex;
-                    justify-content: center;
-                    align-items: center;
-                    height: 100vh;
-                    font-family: Arial, Helvetica, sans-serif;
-                    background: linear-gradient(135deg, #1e3c72, #2a5298);
-                    color: #fff;
-                    margin: 0;
-                }}
-                .clock {{ font-size: 3rem; }}
-            </style>
+            <meta charset="UTF-8" />
+            <title>OS Info</title>
         </head>
         <body>
-            <div class="clock">{now}</div>
-            <script>
-                function updateTime() {{
-                    const now = new Date();
-                    const formatted = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0') + ' '
-                        + String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0') + ':' + String(now.getSeconds()).padStart(2, '0');
-                    document.querySelector('.clock').textContent = formatted;
-                }}
-                setInterval(updateTime, 1000);
-            </script>
+            <h1>System Information</h1>
+            <p>Current OS: {os_info}</p>
+            <p>Current Time: {now}</p>
         </body>
         </html>
         """
+        
         self.send_response(200)
         self.send_header("Content-type", "text/html; charset=utf-8")
         self.end_headers()
